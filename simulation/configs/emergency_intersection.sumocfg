@@ -1,0 +1,19 @@
+<configuration>
+    <input>
+        <net-file value="../network/emergency_intersection.net.xml"/>
+        <route-files value="../routes/traffic.rou.xml"/>
+    </input>
+
+    <time>
+        <begin value="0"/>
+        <end value="600"/>
+    </time>
+
+    <processing>
+        <time-to-teleport value="300"/>
+    </processing>
+
+    <gui_only>
+        <start value="true"/>
+    </gui_only>
+</configuration>

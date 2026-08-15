@@ -1,0 +1,247 @@
+import time
+
+CONFIG = "simulation/configs/emergency_intersection.sumocfg"
+
+TLS_ID = "J1"
+EMERGENCY_ID = "ambulance_01"
+
+# Emergency vehicle detection distance
+EMERGENCY_DISTANCE = 30.0
+
+# Emergency approach
+EMERGENCY_EDGE = "E2"
+
+# Normal / emergency traffic-light phases
+NORMAL_PHASE = 0
+EMERGENCY_PHASE = 0
+
+# How long we allow the emergency corridor to remain active
+MAX_EMERGENCY_TIME = 90
+
+
+print("=" * 55)
+print("       EMERGENCY MOBILITY CONTROLLER")
+print("=" * 55)
+
+traci.start([
+    "sumo",
+    "-c",
+    CONFIG
+])
+
+print("Emergency Mobility Controller Started")
+print("=" * 55)
+
+priority_active = False
+emergency_start_time = None
+ambulance_passed = False
+
+try:
+
+    while traci.simulation.getMinExpectedNumber() > 0:
+
+        traci.simulationStep()
+
+        current_time = traci.simulation.getTime()
+
+        vehicles = traci.vehicle.getIDList()
+
+        # -------------------------------------------------
+        # CHECK WHETHER AMBULANCE EXISTS
+        # -------------------------------------------------
+
+        if EMERGENCY_ID not in vehicles:
+            continue
+
+        edge = traci.vehicle.getRoadID(EMERGENCY_ID)
+        speed = traci.vehicle.getSpeed(EMERGENCY_ID)
+
+        # -------------------------------------------------
+        # CALCULATE DISTANCE TO INTERSECTION
+        # -------------------------------------------------
+
+        try:
+            distance = traci.vehicle.getDrivingDistance(
+                EMERGENCY_ID,
+                0,
+                0
+            )
+        except:
+            distance = -1
+
+        # -------------------------------------------------
+        # EMERGENCY VEHICLE APPROACHING
+        # -------------------------------------------------
+
+        if (
+            not priority_active
+            and edge == EMERGENCY_EDGE
+            and distance >= 0
+            and distance <= EMERGENCY_DISTANCE
+        ):
+
+            priority_active = True
+            emergency_start_time = current_time
+
+            print()
+            print("🚨 EMERGENCY PRIORITY ACTIVATED")
+            print(
+                f"Ambulance is {distance:.2f} m "
+                "from intersection"
+            )
+
+            # Give north-south movement priority
+            traci.trafficlight.setPhase(
+                TLS_ID,
+                EMERGENCY_PHASE
+            )
+
+            print("🟢 NORTH-SOUTH GREEN PRIORITY GIVEN")
+            print("🚧 EMERGENCY CORRIDOR CLEARANCE ACTIVE")
+            print()
+
+        # -------------------------------------------------
+        # EMERGENCY CORRIDOR
+        # -------------------------------------------------
+
+        if priority_active:
+
+            # Keep the emergency direction green
+            traci.trafficlight.setPhase(
+                TLS_ID,
+                EMERGENCY_PHASE
+            )
+
+            # -------------------------------------------------
+            # CLEAR VEHICLES AHEAD OF AMBULANCE
+            # -------------------------------------------------
+
+            ambulance_lane = traci.vehicle.getLaneID(
+                EMERGENCY_ID
+            )
+
+            ambulance_pos = traci.vehicle.getLanePosition(
+                EMERGENCY_ID
+            )
+
+            for vehicle_id in vehicles:
+
+                if vehicle_id == EMERGENCY_ID:
+                    continue
+
+                try:
+                    vehicle_lane = traci.vehicle.getLaneID(
+                        vehicle_id
+                    )
+
+                    vehicle_pos = traci.vehicle.getLanePosition(
+                        vehicle_id
+                    )
+
+                    # Same lane and vehicle is ahead
+                    if (
+                        vehicle_lane == ambulance_lane
+                        and vehicle_pos > ambulance_pos
+                    ):
+
+                        # Encourage vehicle ahead to clear
+                        traci.vehicle.setSpeed(
+                            vehicle_id,
+                            traci.vehicle.getAllowedSpeed(
+                                vehicle_id
+                            )
+                        )
+
+                except traci.TraCIException:
+                    pass
+
+            # -------------------------------------------------
+            # GIVE AMBULANCE MAXIMUM SAFE SPEED
+            # -------------------------------------------------
+
+            try:
+                allowed_speed = traci.vehicle.getAllowedSpeed(
+                    EMERGENCY_ID
+                )
+
+                traci.vehicle.setSpeed(
+                    EMERGENCY_ID,
+                    allowed_speed
+                )
+
+            except traci.TraCIException:
+                pass
+
+            # -------------------------------------------------
+            # PRINT STATUS
+            # -------------------------------------------------
+
+            print(
+                f"[{current_time:06.1f}s] "
+                f"Ambulance | {edge} | "
+                f"Distance: {distance:.2f} m | "
+                f"Speed: {speed:.2f} m/s"
+            )
+
+            # -------------------------------------------------
+            # DETECT SUCCESSFUL CROSSING
+            # -------------------------------------------------
+
+            if edge == "E1":
+
+                if not ambulance_passed:
+
+                    ambulance_passed = True
+
+                    print()
+                    print("✅ AMBULANCE PASSED INTERSECTION")
+                    print("🔄 RETURNING TO NORMAL OPERATION")
+                    print()
+
+                    priority_active = False
+
+                    traci.trafficlight.setPhase(
+                        TLS_ID,
+                        NORMAL_PHASE
+                    )
+
+            # -------------------------------------------------
+            # SAFETY TIMEOUT
+            # -------------------------------------------------
+
+            if (
+                emergency_start_time is not None
+                and current_time - emergency_start_time
+                > MAX_EMERGENCY_TIME
+            ):
+
+                print()
+                print("⚠️ EMERGENCY PRIORITY TIMEOUT")
+                print("🔄 Returning to normal operation")
+                print()
+
+                priority_active = False
+
+                traci.trafficlight.setPhase(
+                    TLS_ID,
+                    NORMAL_PHASE
+                )
+
+        # -------------------------------------------------
+        # NORMAL TRAFFIC
+        # -------------------------------------------------
+
+        else:
+
+            # Keep normal traffic signal running
+            pass
+
+
+finally:
+
+    print()
+    print("=" * 55)
+    print("SIMULATION FINISHED")
+    print("=" * 55)
+
+    traci.close()

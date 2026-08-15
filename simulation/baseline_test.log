@@ -1,0 +1,20 @@
+Step #0.00 (1ms ~= 1000.00*RT, ~2000.00UPS, TraCI: 0ms, vehicles TOT 2 ACT 2 BUF 0)       Step #100.00 (0ms ?*RT. ?UPS, TraCI: 0ms, vehicles TOT 11 ACT 2 BUF 0)                    Step #200.00 (0ms ?*RT. ?UPS, TraCI: 0ms, vehicles TOT 19 ACT 0 BUF 0)                    Step #300.00 (0ms ?*RT. ?UPS, TraCI: 0ms, vehicles TOT 28 ACT 1 BUF 0)                    Step #400.00 (0ms ?*RT. ?UPS, TraCI: 1ms, vehicles TOT 36 ACT 1 BUF 0)                    Step #500.00 (0ms ?*RT. ?UPS, TraCI: 0ms, vehicles TOT 44 ACT 1 BUF 0)                    Step #600.00 (0ms ?*RT. ?UPS, TraCI: 0ms, vehicles TOT 52 ACT 1 BUF 0)                    Step #636.00 (0ms ?*RT. ?UPS, TraCI: 0ms, vehicles TOT 52 ACT 0 BUF 0)                    
+ Retrying in 1 seconds
+
+============================================================
+        BASELINE — NO EMERGENCY PRIORITY
+============================================================
+
+[31.0s] Ambulance entered simulation
+[31.0s] Ambulance edge=E2 speed=7.48 m/s
+[49.0s] Ambulance edge=:J1_3 speed=5.26 m/s
+[51.0s] Ambulance edge=E1 speed=6.22 m/s
+
+🚑 AMBULANCE REACHED EXIT EDGE
+⏱ Baseline travel time: 20.00 s
+
+
+============================================================
+              BASELINE FINISHED
+============================================================
+

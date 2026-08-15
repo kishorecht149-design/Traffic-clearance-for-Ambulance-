@@ -1,0 +1,30 @@
+Step #0.00 (0ms ?*RT. ?UPS, TraCI: 1ms, vehicles TOT 2 ACT 2 BUF 0)                       Step #100.00 (0ms ?*RT. ?UPS, TraCI: 0ms, vehicles TOT 11 ACT 1 BUF 0)                    Step #200.00 (0ms ?*RT. ?UPS, TraCI: 0ms, vehicles TOT 19 ACT 0 BUF 0)                    Step #300.00 (0ms ?*RT. ?UPS, TraCI: 0ms, vehicles TOT 28 ACT 2 BUF 0)                    Step #400.00 (0ms ?*RT. ?UPS, TraCI: 0ms, vehicles TOT 36 ACT 2 BUF 0)                    Step #500.00 (0ms ?*RT. ?UPS, TraCI: 0ms, vehicles TOT 44 ACT 2 BUF 0)                    Step #600.00 (0ms ?*RT. ?UPS, TraCI: 0ms, vehicles TOT 52 ACT 3 BUF 0)                    Step #621.00 (0ms ?*RT. ?UPS, TraCI: 0ms, vehicles TOT 52 ACT 0 BUF 0)                    
+ Retrying in 1 seconds
+
+================================================================
+              EMERGENCY MOBILITY CONTROLLER
+================================================================
+
+[0031.0s] Ambulance | E2 | Distance: 18.47 m | Speed: 7.48 m/s
+
+🚨 EMERGENCY PRIORITY ACTIVATED
+Ambulance is 18.47 m from intersection
+🟢 NORTH-SOUTH GREEN PRIORITY GIVEN
+🚦 EMERGENCY CORRIDOR ACTIVE
+
+[0032.0s] Ambulance | E2 | Distance: 11.19 m | Speed: 7.28 m/s
+[0033.0s] Ambulance | E2 | Distance: 7.02 m | Speed: 4.16 m/s
+[0034.0s] Ambulance | E2 | Distance: 2.96 m | Speed: 4.07 m/s
+[0037.0s] Ambulance | E1 | Position: 6.07 m | Speed: 6.28 m/s
+[0038.0s] Ambulance | E1 | Position: 15.34 m | Speed: 9.28 m/s
+
+✅ AMBULANCE PASSED INTERSECTION
+🚑 EMERGENCY CORRIDOR CLEARED
+🔄 RETURNING TO NORMAL OPERATION
+
+🚑 Ambulance removed after successful clearance
+
+================================================================
+              SIMULATION FINISHED
+================================================================
+

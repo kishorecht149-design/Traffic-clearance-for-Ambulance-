@@ -1,0 +1,106 @@
+import os
+import sys
+import traci
+
+SUMO_PORT = 8813
+TLS_ID = "J1"
+EMERGENCY_ID = "ambulance_01"
+
+EMERGENCY_DISTANCE = 30.0
+NORMAL_PHASE = 0
+EMERGENCY_PHASE = 0
+
+traci.start([
+    "sumo",
+    "-c",
+    "simulation/configs/emergency_intersection.sumocfg",
+    "--remote-port",
+    str(SUMO_PORT)
+])
+
+print("Emergency Mobility Controller Started")
+print("-------------------------------------")
+
+priority_active = False
+
+try:
+
+    while traci.simulation.getMinExpectedNumber() > 0:
+
+        traci.simulationStep()
+
+        vehicles = traci.vehicle.getIDList()
+
+        if EMERGENCY_ID in vehicles:
+
+            lane_id = traci.vehicle.getLaneID(EMERGENCY_ID)
+            distance = traci.vehicle.getDrivingDistance(
+                EMERGENCY_ID,
+                "J1",
+                0
+            )
+
+            speed = traci.vehicle.getSpeed(EMERGENCY_ID)
+
+            print(
+                f"Ambulance detected | "
+                f"Distance: {distance:.2f} m | "
+                f"Speed: {speed:.2f} m/s"
+            )
+
+            if distance >= 0 and distance <= EMERGENCY_DISTANCE:
+
+                if not priority_active:
+
+                    print("🚨 EMERGENCY PRIORITY ACTIVATED")
+
+                    traci.trafficlight.setPhase(
+                        TLS_ID,
+                        EMERGENCY_PHASE
+                    )
+
+                    priority_active = True
+
+            else:
+
+                if priority_active and distance < 0:
+
+                    print("✅ Ambulance passed intersection")
+                    print("🚦 Returning to normal operation")
+
+                    traci.trafficlight.setPhase(
+                        TLS_ID,
+                        NORMAL_PHASE
+                    )
+
+                    priority_active = False
+
+finally:
+
+    traci.close()
+
+print("Simulation finished.")
+python - <<'PY'
+import traci
+
+traci.start([
+    "sumo",
+    "-c",
+    "simulation/configs/emergency_intersection.sumocfg",
+    "--remote-port",
+    "8813"
+])
+
+print("TLS IDs:", traci.trafficlight.getIDList())
+
+tls = "J1"
+
+print("Current phase:", traci.trafficlight.getPhase(tls))
+print("Current state:", traci.trafficlight.getRedYellowGreenState(tls))
+
+print("\nPrograms:")
+print(traci.trafficlight.getAllProgramLogics(tls))
+
+traci.close()
+PY
+

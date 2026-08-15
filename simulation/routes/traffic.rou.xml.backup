@@ -1,0 +1,48 @@
+<routes>
+
+    <vType id="car"
+           accel="2.6"
+           decel="4.5"
+           sigma="0.5"
+           length="5"
+           minGap="2.5"
+           maxSpeed="13.89"
+           vClass="passenger"/>
+
+    <vType id="emergency"
+           accel="3.0"
+           decel="5.0"
+           sigma="0.2"
+           length="5.5"
+           minGap="2.5"
+           maxSpeed="16.67"
+           vClass="emergency"
+           color="1,0,0"/>
+
+    <route id="north_to_south" edges="E2 E1"/>
+    <route id="west_to_east" edges="E0 E3"/>
+
+    <!-- Normal traffic -->
+    <flow id="traffic_north"
+          type="car"
+          route="north_to_south"
+          begin="0"
+          end="600"
+          vehsPerHour="300"/>
+
+    <flow id="traffic_west"
+          type="car"
+          route="west_to_east"
+          begin="0"
+          end="600"
+          vehsPerHour="300"/>
+
+    <!-- Emergency vehicle -->
+    <vehicle id="ambulance_01"
+             type="emergency"
+             route="north_to_south"
+             depart="30"
+             departLane="best"
+             departSpeed="max"/>
+
+</routes>

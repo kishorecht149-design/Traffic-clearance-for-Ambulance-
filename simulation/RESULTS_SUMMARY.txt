@@ -1,0 +1,13 @@
+EMERGENCY MOBILITY NETWORK — EXPERIMENTAL RESULTS
+=======================================================
+
+Number of baseline runs: 10
+Number of emergency-priority runs: 10
+
+Baseline mean travel time: 19.60 s
+Emergency mean travel time: 5.40 s
+
+Travel-time reduction: 72.45%
+
+Conclusion:
+Emergency traffic signal priority substantially reduced ambulance travel time at the simulated intersection.
